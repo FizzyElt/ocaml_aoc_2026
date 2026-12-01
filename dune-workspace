@@ -1,0 +1,6 @@
+(lang dune 3.25)
+
+(env
+ (dev
+  (flags
+   (:standard -warn-error -A))))
