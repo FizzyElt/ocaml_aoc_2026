@@ -30,31 +30,31 @@ let parse_button s =
       Oct
     else if s = "bksp" then
       Bksp
-    else if String.length s > 0 && s.[0] = '*' then
-      Mul (int_of_string (String.sub s 1 (String.length s - 1)))
-    else if String.length s > 0 && s.[0] = '/' then
-      Div (int_of_string (String.sub s 1 (String.length s - 1)))
+    else if CCString.length s > 0 && s.[0] = '*' then
+      Mul (int_of_string (CCString.sub s 1 (CCString.length s - 1)))
+    else if CCString.length s > 0 && s.[0] = '/' then
+      Div (int_of_string (CCString.sub s 1 (CCString.length s - 1)))
     else (
       match find_arrow s with
       | Some idx ->
-        let a = String.sub s 0 idx in
-        let b = String.sub s (idx + 2) (String.length s - idx - 2) in
+        let a = CCString.sub s 0 idx in
+        let b = CCString.sub s (idx + 2) (CCString.length s - idx - 2) in
         Replace (a, b)
       | None -> Append s
     )
 ;;
 
 let parse_input input =
-    let len = String.length input in
+    let len = CCString.length input in
     let rec loop i acc =
         if i >= len then
-          List.rev acc
+          CCList.rev acc
         else if input.[i] = '[' then (
-          match String.index_from_opt input (i + 1) ']' with
+          match CCString.index_from_opt input (i + 1) ']' with
           | Some j ->
-            let token = String.sub input (i + 1) (j - i - 1) in
+            let token = CCString.sub input (i + 1) (j - i - 1) in
             loop (j + 1) (parse_button token :: acc)
-          | None -> List.rev acc
+          | None -> CCList.rev acc
         ) else
           loop (i + 1) acc
     in
@@ -105,7 +105,7 @@ let solve ?(max_presses = 3) input =
           let next_frontier =
               IntSet.fold
                 (fun x acc ->
-                   List.fold_left
+                   CCList.fold_left
                      (fun acc btn ->
                         let y = apply_button x btn in
                         if IntSet.mem y seen then
